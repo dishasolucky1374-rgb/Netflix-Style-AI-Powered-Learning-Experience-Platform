@@ -1,5 +1,7 @@
 # Online Learning & Course Recommendation Platform
 
+![Learnova demo](learnova-demo.png)
+
 A full-stack learning platform with course discovery, enrollments, lesson progress, search, and hybrid course recommendations.
 
 ## Services
