@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: lms
+    ports:
+      - "5432:5432"
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+
+  meili:
+    image: getmeili/meilisearch:latest
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+    ports:
+      - "7700:7700"
+
+  api:
+    build: ../apps/api
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/lms
+      PORT: 3001
+    depends_on:
+      - db
+      - redis
+      - meili
+    ports:
+      - "3001:3001"
+
+  reco:
+    build: ../apps/reco
+    ports:
+      - "8000:8000"
+
+  web:
+    build: ../apps/web
+    depends_on:
+      - api
+      - reco
+    ports:
+      - "3000:3000"
